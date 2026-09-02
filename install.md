@@ -26,7 +26,6 @@ Studio's local Docker mode runs the published frontend + backend images plus Pos
    ```
    Useful flags:
    - `--with-observability` — opt in to the LGTM + Alloy stack on top of the lean default.
-   - `--full-observability` — opt in to LGTM + Alloy + Langfuse (largest footprint).
 
 `install compose` uses the matching CLI binary's embedded release image set, renders Compose assets into `DATA_DIR`, pulls the selected images, starts PostgreSQL, applies migrations, and starts Studio. During that boot, Studio seeds the bundled-app OAuth clients from the rendered configuration. You do not normally run `vibedata login`, restart the stack, or run `vibedata compose up` after a successful install.
 

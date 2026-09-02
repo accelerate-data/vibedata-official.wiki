@@ -25,13 +25,13 @@ Application logs are under `DATA_DIR/logs/`.
 
 ## Common blocked states (exit 3) and what to do
 
-| Symptom                          | Likely cause                                | Action                                                                                                                    |
-| -------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| PostgreSQL unreachable           | container not started or host-port conflict | `docker compose ps`; resolve port conflicts; `vibedata compose restart`                                                   |
-| Migrations failed                | CLI/release version mismatch                | confirm the CLI version matches the installed release; re-run `vibedata update compose` for the matching version          |
-| Images cannot be pulled          | network or wrong release tag                | confirm the release tag exists on `vibedata-official`; CLI/Studio pairing is strict 1:1                                   |
-| `DATA_DIR` path not writable     | permissions                                 | fix ownership/permissions on `DATA_DIR` and retry                                                                         |
-| Observability services unhealthy | LGTM/Langfuse not up                        | `docker compose logs` for the obs services, or reinstall without `--with-observability`/`--full-observability` to isolate |
+| Symptom                          | Likely cause                                | Action                                                                                                           |
+| -------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL unreachable           | container not started or host-port conflict | `docker compose ps`; resolve port conflicts; `vibedata compose restart`                                          |
+| Migrations failed                | CLI/release version mismatch                | confirm the CLI version matches the installed release; re-run `vibedata update compose` for the matching version |
+| Images cannot be pulled          | network or wrong release tag                | confirm the release tag exists on `vibedata-official`; CLI/Studio pairing is strict 1:1                          |
+| `DATA_DIR` path not writable     | permissions                                 | fix ownership/permissions on `DATA_DIR` and retry                                                                |
+| Observability services unhealthy | LGTM not up                                 | `docker compose logs` for the obs services, or reinstall without `--with-observability` to isolate               |
 
 ## Recompose
 
