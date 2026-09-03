@@ -24,6 +24,8 @@ curl -fsSL https://github.com/accelerate-data/vibedata-official/releases/latest/
 
 The script downloads the bundle for your platform, checks it against the sha256 we published beside it, unpacks it into `~/.vibedata-cloud-installer`, and links the launcher into `~/.local/bin`. If that directory is not on your `PATH`, the script tells you.
 
+The `vibedata` command is put on your `PATH` from the same download, so you never install it separately. If you already have a different `vibedata` there, the script leaves it alone and tells you — the installer always uses its own copy either way.
+
 On Windows, download `vibedata-cloud-installer-win32-x64.zip` from the [latest release](https://github.com/accelerate-data/vibedata-official/releases/latest), extract it, and run `bin\vibedata-cloud-installer.cmd`.
 
 > **Do not install the `vibedata` CLI separately on this machine.** The bundle ships a `vibedata` binary paired 1:1 with the Studio release it installs. A different version elsewhere on your `PATH` is refused mid-run rather than used.
@@ -36,7 +38,9 @@ The bundle is distributed unsigned, the way `kubectl`, Helm, and Pulumi are. The
 vibedata-cloud-installer
 ```
 
-It opens its own window and prints the address it is serving. Everything happens there: sign in, choose the subscription and region, run the checks, review the plan, approve it, and watch it run.
+It prints the address it is serving and opens its own window. Everything happens there: sign in, choose the subscription and region, run the checks, review the plan, approve it, and watch it run.
+
+To continue in a normal browser, use the **Open in browser** button in the window's top-right corner. It opens your usual browser on this installation; both windows then work on the same one. Click it again any time — each click makes a fresh link, so it still works after you close the tab.
 
 Expect twenty-five to thirty-five minutes for a first installation. The cluster is about half of that and the Studio install most of the rest.
 
@@ -53,12 +57,12 @@ Two more actions matter for teams:
 
 Under `~/.vibedata-installer`:
 
-| Path                               | Holds                                                    |
-| ---------------------------------- | -------------------------------------------------------- |
-| `installations.json`               | Which installations exist and where their authorities are |
-| `installations/<id>/journal.jsonl` | What each operation did                                   |
+| Path                               | Holds                                                           |
+| ---------------------------------- | --------------------------------------------------------------- |
+| `installations.json`               | Which installations exist and where their authorities are       |
+| `installations/<id>/journal.jsonl` | What each operation did                                         |
 | `pulumi/`                          | The infrastructure state, until you move it to a shared backend |
-| `auth-record.json`                 | Your Azure account coordinates — no secret in it          |
+| `auth-record.json`                 | Your Azure account coordinates — no secret in it                |
 
 Azure tokens are not in that list on purpose: they stay in the Azure Identity cache, inside your operating system's credential store.
 
