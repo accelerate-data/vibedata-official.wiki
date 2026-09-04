@@ -9,7 +9,7 @@ For an estate you have already built yourself, use `vibedata install kubernetes`
 ## Prerequisites
 
 - An Azure subscription, and permission to create resources in it.
-- The Azure CLI, signed in (`az login`). The provisioning engine can only authenticate through it; the installer opens the sign-in page for you and never asks you to type a command.
+- The Azure CLI installed. You do not need to sign it in yourself: the provisioning engine authenticates only through the CLI, and the installer runs that sign-in itself when it reaches the point of needing it.
 - A supported platform: macOS (Apple Silicon), Linux (x86-64 or ARM64), or Windows (x86-64).
 
 You do **not** need Node, Pulumi, `kubectl`, Helm, or the `vibedata` CLI. The bundle carries all of them, pinned to the release it installs.
@@ -22,9 +22,11 @@ macOS and Linux:
 curl -fsSL https://github.com/accelerate-data/vibedata-official/releases/latest/download/install-cloud-installer.sh | sh
 ```
 
-The script downloads the bundle for your platform, checks it against the sha256 we published beside it, unpacks it into `~/.vibedata-cloud-installer`, and links the launcher into `~/.local/bin`. If that directory is not on your `PATH`, the script tells you.
+The script downloads the bundle for your platform, checks it against the sha256 we published beside it, unpacks it into `~/.vibedata-cloud-installer`, and puts the `vibedata` command on your `PATH` in `~/.local/bin`. If that directory is not on your `PATH`, the script tells you.
 
-The `vibedata` command is put on your `PATH` from the same download, so you never install it separately. If you already have a different `vibedata` there, the script leaves it alone and tells you — the installer always uses its own copy either way.
+If a different `vibedata` already owns that name, the script leaves it alone and prints the full path to this release's own copy instead.
+
+The `vibedata` command is put on your `PATH` from the same download, so you never install it separately. If a different `vibedata` already wins on your `PATH`, the script leaves it alone and prints the full path to this release's own copy, because `vibedata wizard` would otherwise run theirs.
 
 On Windows, download `vibedata-cloud-installer-win32-x64.zip` from the [latest release](https://github.com/accelerate-data/vibedata-official/releases/latest), extract it, and run `bin\vibedata-cloud-installer.cmd`.
 
@@ -35,7 +37,7 @@ The bundle is distributed unsigned, the way `kubectl`, Helm, and Pulumi are. The
 ## Run it
 
 ```bash
-vibedata-cloud-installer
+vibedata wizard
 ```
 
 It prints the address it is serving and opens its own window. Everything happens there: sign in, choose the subscription and region, run the checks, review the plan, approve it, and watch it run.
