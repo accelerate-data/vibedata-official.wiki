@@ -22,22 +22,20 @@ macOS and Linux:
 curl -fsSL https://github.com/accelerate-data/vibedata-official/releases/latest/download/install-cloud-installer.sh | sh
 ```
 
-The script downloads the bundle for your platform, checks it against the sha256 we published beside it, unpacks it into `~/.vibedata-cloud-installer`, and puts the `vibedata` command on your `PATH` in `~/.local/bin`. If that directory is not on your `PATH`, the script tells you.
+The script downloads the bundle for your platform, checks it against the sha256 we published beside it, unpacks it into `~/.vibedata-cloud-installer`, and puts the `vibedata-cloud-installer` command on your `PATH` in `~/.local/bin`. If that directory is not on your `PATH`, the script tells you.
 
-If a different `vibedata` already owns that name, the script leaves it alone and prints the full path to this release's own copy instead.
-
-The `vibedata` command is put on your `PATH` from the same download, so you never install it separately. If a different `vibedata` already wins on your `PATH`, the script leaves it alone and prints the full path to this release's own copy, because `vibedata wizard` would otherwise run theirs.
+If something else already owns that name, the script leaves it alone and prints the full path to this release's own copy instead.
 
 On Windows, download `vibedata-cloud-installer-win32-x64.zip` from the [latest release](https://github.com/accelerate-data/vibedata-official/releases/latest), extract it, and run `bin\vibedata-cloud-installer.cmd`.
 
-> **Do not install the `vibedata` CLI separately on this machine.** The bundle ships a `vibedata` binary paired 1:1 with the Studio release it installs. A different version elsewhere on your `PATH` is refused mid-run rather than used.
+The bundle brings everything it runs — Node, Pulumi, kubectl, Helm and cosign — so you install none of them yourself. The one thing it does not bring is the Azure CLI, which it checks for before offering you a plan.
 
 The bundle is distributed unsigned, the way `kubectl`, Helm, and Pulumi are. The published checksum is what proves you received what we built.
 
 ## Run it
 
 ```bash
-vibedata wizard
+vibedata-cloud-installer
 ```
 
 It prints the address it is serving and opens its own window. Everything happens there: sign in, choose the subscription and region, run the checks, review the plan, approve it, and watch it run.
