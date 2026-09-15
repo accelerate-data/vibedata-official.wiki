@@ -21,3 +21,8 @@
 - [Update Studio](update)
 - [Roll back a release](rollback)
 - [Cloud installer](cloud-installer)
+
+### Releases
+
+- [Latest release notes](https://github.com/accelerate-data/vibedata-official/releases/latest)
+- [Installer](https://github.com/accelerate-data/vibedata-official/releases/latest/download/install.sh)
