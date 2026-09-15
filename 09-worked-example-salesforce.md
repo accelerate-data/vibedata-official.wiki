@@ -1,4 +1,3 @@
-
 # A worked example: Salesforce to a revenue mart
 
 This page takes one source you have never connected and turns it into one dbt mart that

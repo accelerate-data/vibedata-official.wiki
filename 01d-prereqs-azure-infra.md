@@ -1,4 +1,3 @@
-
 # Request for your Azure subscription owner or contributor: infrastructure and the Azure AI Foundry resource
 
 Forward this page to whoever holds **Owner** or **Contributor** rights on the Azure

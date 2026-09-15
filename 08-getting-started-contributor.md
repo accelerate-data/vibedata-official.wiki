@@ -1,4 +1,3 @@
-
 # Getting started as a domain contributor
 
 This page continues from [07-verify](07-verify), for a different reader: someone who opens

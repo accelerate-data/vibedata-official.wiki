@@ -1,4 +1,3 @@
-
 # Deploy Studio: Kubernetes on Azure
 
 This whole page is about `Kubernetes on Azure`. It applies the same way for all three data

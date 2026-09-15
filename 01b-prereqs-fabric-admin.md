@@ -1,4 +1,3 @@
-
 # Request for your Microsoft Fabric administrators: capacity, workspace, and service principal access
 
 This page asks for three kinds of rights in your organisation's Microsoft Fabric tenant — tenant administration, capacity administration, and workspace administration — plus one outbound network change. Each of these may be the same person or different people; every ask below carries a **Who:** tag naming which right it needs, so forward each ask to whoever holds the tag it names. Nothing here requires access to Studio or to any Accelerate Data system, only to your organisation's Microsoft Fabric tenant.

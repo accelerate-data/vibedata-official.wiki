@@ -1,4 +1,3 @@
-
 # Deploy Studio: Local Docker
 
 This whole page is about `Local Docker`. It applies the same way for all three data

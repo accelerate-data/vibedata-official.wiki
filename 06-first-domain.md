@@ -1,4 +1,3 @@
-
 # Create your first domain
 
 This page continues from [05-configure-org](05-configure-org). Your organisation is

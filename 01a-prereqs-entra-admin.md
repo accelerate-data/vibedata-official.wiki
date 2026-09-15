@@ -1,4 +1,3 @@
-
 # Request for your Microsoft Entra administrator: Fabric app registrations and Studio SSO
 
 Forward this page to whoever holds **Application Administrator** or **Cloud Application

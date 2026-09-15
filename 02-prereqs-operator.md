@@ -1,4 +1,3 @@
-
 # Operator setup: the vibedata CLI and GitHub sign-in
 
 From here on, this guide speaks to you, the person who will run the `vibedata` CLI and

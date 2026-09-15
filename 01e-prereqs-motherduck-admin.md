@@ -1,4 +1,3 @@
-
 # Request for your MotherDuck organisation administrator: account, token, and database access
 
 This page asks for access in your organisation's MotherDuck account. Nothing here requires

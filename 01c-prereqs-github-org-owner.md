@@ -1,4 +1,3 @@
-
 # Request for your GitHub organisation owner: create a GitHub App
 
 This request applies only if you chose **Kubernetes on Azure**. If you chose **Local

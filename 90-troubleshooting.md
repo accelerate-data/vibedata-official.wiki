@@ -1,4 +1,3 @@
-
 # Troubleshooting
 
 This is a reference, not a walkthrough. Find the symptom you are seeing and read that entry

@@ -1,4 +1,3 @@
-
 # Configure the organisation
 
 This page applies to **all six combinations**. It continues from either

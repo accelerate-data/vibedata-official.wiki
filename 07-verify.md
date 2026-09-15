@@ -1,4 +1,3 @@
-
 # Confirm you're done
 
 This page continues from [06-first-domain](06-first-domain). It applies to **all six

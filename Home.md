@@ -1,4 +1,3 @@
-
 # VibeData Studio
 
 VibeData Studio is a workspace where an AI agent helps a data team build, test, and run
