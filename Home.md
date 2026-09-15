@@ -1,3 +1,6 @@
+
+# VibeData Studio
+
 VibeData Studio is a workspace where an AI agent helps a data team build, test, and run
 data pipelines against a connected data platform, with changes tracked through a connected
 GitHub repository. This guide takes a reader with no access to any private Accelerate Data
