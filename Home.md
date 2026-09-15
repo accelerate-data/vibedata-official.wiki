@@ -1,1 +1,1 @@
-Welcome to the vibedata-official wiki!
+Operator documentation: https://accelerate-data.github.io/vibedata-official/
