@@ -26,3 +26,4 @@
 
 - [Latest release notes](https://github.com/accelerate-data/vibedata-official/releases/latest)
 - [Installer](https://github.com/accelerate-data/vibedata-official/releases/latest/download/install.sh)
+- [This release](Release)
