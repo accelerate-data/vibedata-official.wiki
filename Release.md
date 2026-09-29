@@ -1,7 +1,7 @@
-# Release v0.1.62
+# Release v0.1.63
 
-This documentation was published for **v0.1.62**, built from studio commit `574f8667fe844957a33e2ff4ddbf8134ad06bd6a`.
+This documentation was published for **v0.1.63**, built from studio commit `8fa4c445e360fada0ef1fd355403cd58315a2c0a`.
 
 ## Release notes
 
-**Automatic release notes could not be generated for v0.1.62.**
+**Automatic release notes could not be generated for v0.1.63.**
