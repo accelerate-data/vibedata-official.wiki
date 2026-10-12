@@ -1,41 +1,39 @@
-# Release v0.1.65
+# Release v0.1.66
 
-This documentation was published for **v0.1.65**, built from studio commit `eec51c3eba93f9272f1efdd42b1c5b6e036771ea`.
+This documentation was published for **v0.1.66**, built from studio commit `f74f14a75e738fef45637e1cef6d8a259c7f74a4`.
 
 ## Release notes
 
-## [v0.1.65] - 2026-10-08
+## [v0.1.66] - 2026-10-11
 
-This release makes Snowflake and warehouse setup much smoother, tightens API concurrency handling, and adds long-awaited governance and agent connectivity upgrades.
+This release brings Databricks Model Serving in as a first-class LLM provider, introduces licensing credit packs and an immutable billing and audit archive, and lands a broad round of Agent, installer, and conversation-UI fixes.
 
-- Snowflake agent runtime goes live with guided, access-aware setup across warehouses
-- Single HTTP ETag concurrency contract across the entire API
-- Audit Records view plus connect-on-use MCP servers
-
-### ⚠️ Breaking Changes
-- Collapse every settings and lifecycle resource to a single HTTP ETag validator and require If-Match with the response ETag header instead of body etag fields; refetch and resend the latest ETag on 412/428 (#4919) @hbanerjee74, (#4920) @hbanerjee74, (#4921) @hbanerjee74, (#4926) @hbanerjee74, (#4927) @hbanerjee74, (#4928) @hbanerjee74, (#4930) @hbanerjee74, (#4934) @hbanerjee74, (#4933) @hbanerjee74, (#4948) @hbanerjee74, (#4931) @hbanerjee74, (#4984) @hbanerjee74, (#4945) @hbanerjee74, (#4995) @hbanerjee74
-- Remove the Databricks Entra exchange and standardize on the databricks Identity Provider lane on Azure, AWS and GCP; reconnect Databricks Domains with the databricks provider (#5046) @ukakkad
-- Remove Kubernetes install from the vibedata CLI and start the cloud installer only via vibedata wizard; use the Cloud Installer for cloud installs and local Docker via the CLI (#5061) @arpit-acceleratedata, (#4917) @arpit-acceleratedata
+- Databricks Model Serving joins the LLM provider list (#5052) @ntad68
+- Licensing credit packs give Intent work a metered, terms-signed billing path (#5051) @vishalhirapara-acceleratedata
+- The new immutable billing and audit archive makes spend and audit records write-once (#5100) @arpit-acceleratedata
 
 ### ✨ New Features
-- Activate the Snowflake agent runtime and let users pick Snowflake, BigQuery, Redshift and Databricks warehouses, databases and schemas from their own access with separate Ephemeral compute (#4897) @ukakkad, (#4966) @ukakkad, (#4957) @ukakkad, (#4955) @ukakkad, (#4956) @ukakkad, (#4952) @ukakkad, (#4970) @ukakkad
-- Add an Audit Records view backed by Loki, rename Org Automations to Maintenance Jobs, launch platform-level custom automations, enforce the per-run budget ceiling and ship a canonical model per LLM Profile (#4809) @ntad68, (#4972) @hbanerjee74, (#4991) @hbanerjee74, (#5053) @hbanerjee74, (#5045) @hbanerjee74
-- Let agents surface and connect ready MCP servers on use via availability states and request_mcp_connection, plus multi-user Exa Search (#5011) @ntad68, (#5028) @ntad68, (#5047) @ntad68, (#5056) @ntad68, (#4962) @ntad68
-- Show chat message send times, live Turn elapsed time with worked-for summaries, and order the Intent sidebar by last user message with recency-capped listing (#4903) @vishalhirapara-acceleratedata, (#4918) @vishalhirapara-acceleratedata, (#5038) @vishalhirapara-acceleratedata, (#5041) @vishalhirapara-acceleratedata
-- Create a write-once 7-year protected store for billing and audit records on Azure and AWS installs (#5058) @arpit-acceleratedata
+- Add Databricks Model Serving as an LLM profile provider with endpoint discovery and bearer-token auth, sending `max_tokens` where Databricks expects it (#5052) @ntad68, (#5089) @ntad68
+- Sell licensing credit packs that Intent work draws from, with commercial terms signed by the Terms Service and an Azure emitter (#5051) @vishalhirapara-acceleratedata
+- Add the Immutable billing and audit archive job and expose Storage Mode on the usage and Audit Records APIs (#5100) @arpit-acceleratedata
+- Let operators pick any VM size that meets the minimum, on every cloud and in the Azure Marketplace (#5112) @arpit-acceleratedata
+- Align Studio's shared primitives and the Org, Domain, User Settings, shell, and remaining screens with the Vibedata Design System 1.2.0 (#5119) @hbanerjee74, (#5129) @hbanerjee74, (#5138) @hbanerjee74
 
 ### 🐛 Bug Fixes
-- Warm the domain git object cache to fix slow Intent create, bound gateway recovery and reclaim stalled Pause claims, drain SSE streams on shutdown, drop node-gone warm pool rows, tolerate Domain pins on managed packages, and fix Snowflake schema handoff and token reassignment (#4904) @hbanerjee74, (#4907) @hbanerjee74, (#4908) @arpit-acceleratedata, (#4913) @arpit-acceleratedata, (#4925) @ukakkad, (#4940) @ukakkad, (#4905) @ukakkad, (#4906) @ukakkad
-- Explain failed Domain readiness scopes, surface Fabric FIC provider errors, guide missing GitHub App setup, heal stale readiness on settings save, deduplicate Resources readiness display and fix Snowflake and GCP access-denial reporting (#5050) @hbanerjee74, (#4998) @hbanerjee74, (#5025) @hbanerjee74, (#5020) @hbanerjee74, (#5030) @hbanerjee74, (#5036) @hbanerjee74, (#4967) @ntad68, (#5009) @ukakkad
-- Block oversized DuckDB exports, warn when an imported Domain database is not applied, and publish BigQuery and Databricks ephemeral sandbox prefixes (#4960) @ntad68, (#5010) @ntad68, (#4952) @ukakkad
+- Keep provider failure wording after a credential key instead of redacting it (#5054) @hbanerjee74
+- Fix protected-store live upgrade and repair, and name the Azure audit-store retention policy "default" so new installs succeed (#5071) @arpit-acceleratedata, (#5107) @arpit-acceleratedata
+- Strengthen Agents and their data-platform tooling — clarify async Bash and sub-agent timeout finality, restore tool-call history after runtime recovery, recover Intents after a backend restart, lazily detach stuck NFS slots, keep saved edit conversations resumable, stop offering a duplicate SDK `edit`, steer unconnected MCP servers to `request_mcp_connection`, route Fabric Lakehouse gaps to `dbt show`, state Fabric reads are T-SQL, reuse Livy REPLs with dbt-fabricspark 1.13.8, and read BigQuery through the shared query path (#5123) @hbanerjee74, (#5070) @hbanerjee74, (#5121) @hbanerjee74, (#5126) @hbanerjee74, (#5128) @ntad68, (#5134) @ntad68, (#5085) @ntad68, (#5099) @pradipsodha-acceleratedata, (#5106) @pradipsodha-acceleratedata, (#5101) @pradipsodha-acceleratedata, (#5065) @pradipsodha-acceleratedata
+- Verify Identity Center token claims, end the link at Disconnect, check grants in Test, and recover from a dead refresh token (#5066) @ukakkad
+- Fix Conversation UX — preserve scroll across Code View diffs, match search across Markdown formatting, and open external links in a new tab (#5092) @vishalhirapara-acceleratedata, (#5098) @vishalhirapara-acceleratedata, (#5063) @vishalhirapara-acceleratedata
 
 
 ### 🔎 Small Fixes/Internal Changes
-- @arpit-acceleratedata: #4980, #5042, #5004, #5035, #4989, #4997, #5031
-- @hbanerjee74: #4979, #5027, #5034, #4899, #4915, #4924, #4953, #4975, #4983, #5022, #5033, #4912, #4923, #4949, #4950, #4954, #4958, #4963, #5001
-- @ntad68: #4973, #4993, #5006, #5057, #4951, #4965, #4968, #4986, #4994, #4992, #5002, #5005, #5007, #5008, #5048
-- @ukakkad: #5040, #4916, #4985, #4988, #4901, #5003, #4910, #4914, #4971, #4996
-- @trang-acceleratedata: #4895, #4969, #5029, #5032
-- @vibedata-gha-app[bot]: #4896, #4898, #4902, #4909, #4911, #4932, #4943, #4947, #4959, #4961, #4964, #4974, #4981, #4982, #4990, #5000, #5018, #5017, #5019, #5021, #5024, #5044, #5049, #5055, #5059
+- @ukakkad: #5116, #5060, #5117, #5096
+- @pradipsodha-acceleratedata: #5104, #5074
+- @hbanerjee74: #5130, #5137, #5102, #5082, #5083, #5087, #5088, #5086, #5067, #5081, #5097, #5108, #5110, #5120, #5122, #5125
+- @vibedata-gha-app[bot]: #5062, #5068, #5069, #5072, #5079, #5080, #5090, #5094, #5093, #5095, #5111, #5113, #5115, #5118, #5124, #5132, #5135, #5136
+- @arpit-acceleratedata: #5064
+- @jasonkhaihoang: #5103, #5043
+- @ntad68: #5073, #5091
 
-**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.64...v0.1.65
+**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.65...v0.1.66
