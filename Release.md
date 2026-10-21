@@ -1,37 +1,46 @@
-# Release v0.1.68
+# Release v0.1.69
 
-This documentation was published for **v0.1.68**, built from studio commit `be5931d2a104f28f29e8dced725ad2296276e1d8`.
+This documentation was published for **v0.1.69**, built from studio commit `f14240d7cac71df9885a33ba4fe29253204293df`.
 
 ## Release notes
 
-## [v0.1.68] - 2026-10-13
+I have enough context on style. Here are the release notes:
 
-This release is mostly about resilience and polish: Intent chat now holds onto every agent event even when the connection to the agent drops, Studio traces expose the agent's LLM calls and tool runs, and the UI moves fully onto the design system with a denser, more consistent layout. A set of day-2, licensing, and short-chat readability fixes rounds it out.
+## [v0.1.69] - 2026-10-21
 
-- Chat survives connection drops and shows every recorded agent event (#5169) @vishalhirapara-acceleratedata, (#5165) @ntad68
-- See the agent's LLM calls and tool runs directly in Studio traces (#5170) @vishalhirapara-acceleratedata
-- A denser, fully design-system-driven UI across typography, settings, chat, and observability (#5195) @hbanerjee74
+This release rounds out Studio's model support and agent hardening: Amazon Bedrock, Snowflake Cortex and GCP Vertex AI join the LLM profile providers, Azure Marketplace installs can finally buy credits, and a delegated agent no longer carries your personal cloud or GitHub credentials. A large pass of Intent runtime recovery, conversation polish, pricing and data-tool fixes fills out the rest.
+
+- Add Amazon Bedrock, Snowflake Cortex, and GCP Vertex AI as LLM profile providers (#5127) @ntad68, (#5133) @ntad68, (#5444) @ntad68
+- Turn on credit purchases for Azure Marketplace installs (#5244) @arpit-acceleratedata, (#5503) @arpit-acceleratedata
+- Harden what a delegated agent can do with your credentials: App-scoped git, no tenant-wide Azure tokens, no protected runtime paths (#5457) @ukakkad, (#5474) @ukakkad, (#5476) @ukakkad, (#5348) @hbanerjee74
 
 ### ✨ New Features
-- Show the agent's LLM calls and tool runs in Studio traces (#5170) @vishalhirapara-acceleratedata
-- Change Domain and Welcome email on a Marketplace Managed App with the same plan, approval, and result screens as other day-2 operations (#5168) @arpit-acceleratedata
-- Archive credit packs and read them back on the Packs list (#5159) @arpit-acceleratedata
-- Lead each Intent agent with its own persona definition, and constrain warm AgentSession LLM switching to the profile set it started with (#5189) @vishalhirapara-acceleratedata, (#5163) @hbanerjee74
-- Refresh Studio's look with design-system typography, spacing roles, and a denser layout across settings, conversations, and observability (#5195) @hbanerjee74, (#5179) @hbanerjee74, (#5167) @hbanerjee74, (#5160) @hbanerjee74, (#5173) @hbanerjee74, (#5176) @hbanerjee74
+- Add Amazon Bedrock, Snowflake Cortex, and GCP Vertex AI as LLM profile providers (#5127) @ntad68, (#5133) @ntad68, (#5444) @ntad68
+- Make the Credit packs page appear on Azure Marketplace installs so administrators can buy credits (#5244) @arpit-acceleratedata, (#5503) @arpit-acceleratedata
+- Adopt one object-list pattern across Org and User settings, split Identity Providers into a list and item page, and add agent memory records and a read-only Archive page (#5498) @hbanerjee74, (#5479) @hbanerjee74, (#5256) @hbanerjee74, (#5231) @arpit-acceleratedata
+- Compare granted against required identity permissions for Fabric and Azure Key Vault at connect time, with actionable guidance (#5227) @ukakkad, (#5335) @ukakkad
+- Give agents seven read-only "understanding" tools and list Domain resources for every data platform (#5475) @ukakkad, (#5485) @ukakkad
 
 ### 🐛 Bug Fixes
-- Keep chat updating after a connection drop and show every recorded OpenHands event in the Intent transcript (#5169) @vishalhirapara-acceleratedata, (#5165) @ntad68
-- Keep tool output visible when an agent error replaces it, keep a tool run in one Tool Activity group when hooks fire inside it, and reveal collapsed raw detail on a transcript search hit (#5180) @ntad68, (#5181) @ntad68, (#5178) @ntad68
-- Keep the Build Summary running and failed states readable at short heights and narrow widths, and move keyboard focus to full screen when its details hide (#5194) @ntad68, (#5187) @ntad68, (#5191) @ntad68, (#5192) @ntad68, (#5193) @ntad68
-- List your own sessions after the fresh-session window and reopen a reaped Intent without reusing a half-prepared session (#5177) @hbanerjee74, (#5157) @hbanerjee74
-- Point the production Terms host at its Cloud Run address and keep cosign v3 signatures on promoted public images (#5198) @vishalhirapara-acceleratedata, (#5156) @arpit-acceleratedata
+- Harden agent credentials: delegated agents use the Domain repo's App installation token, cannot mint tenant-wide Fabric Azure tokens, and cannot reach protected runtime paths from the terminal (#5457) @ukakkad, (#5474) @ukakkad, (#5476) @ukakkad, (#5348) @hbanerjee74
+- Recover stranded Intent runtime storage, keep terminal sessions alive while someone is reading, and let closed Intents replace a deleted LLM profile (#5254) @hbanerjee74, (#5317) @hbanerjee74, (#5333) @hbanerjee74, (#5345) @hbanerjee74, (#5379) @hbanerjee74
+- Rebuild the Intent conversation: one collapsed Agent activity row per step, a centered reading column, one dock for queued messages and questions, and one top dock that explains a stopped agent loop (#5363) @hbanerjee74, (#5239) @hbanerjee74, (#5380) @hbanerjee74, (#5393) @hbanerjee74, (#5349) @hbanerjee74, (#5468) @hbanerjee74
+- Price cache reads at the cache rate and apply off-peak rates, and require a context window on every saved LLM profile (#5369) @hbanerjee74, (#5295) @hbanerjee74, (#5300) @hbanerjee74
+- Accept Parquet in the session-local data tools, read empty files and single-file grep paths, and let Domain Bundle export leave out Intent databases (#5322) @hbanerjee74, (#5262) @hbanerjee74, (#5264) @hbanerjee74, (#5026) @ntad68
+
+### 📚 Documentation
+- Document GitHub OIDC trust and Fabric access setup for Domain CI (#5236) @jasonkhaihoang
+- Describe sub-agents as rows in the Agent activity user guide (#5365) @hbanerjee74
 
 
 ### 🔎 Small Fixes/Internal Changes
-- @hbanerjee74: #5154, #5158, #5162, #5161, #5182, #5184, #5185
-- @ukakkad: #5164, #5171, #5166
-- @vibedata-gha-app[bot]: #5174, #5175, #5186, #5190
-- @ntad68: #5183
-- @pradipsodha-acceleratedata: #5188
+- @arpit-acceleratedata: #5281, #5242, #5263, #5427
+- @ntad68: #5246, #5315, #5329, #5429, #5451, #5464, #5318, #5323, #5324, #5443, #5480, #5200, #5266, #5280, #5312, #5313, #5314, #5310, #5332, #5421, #5131, #5428, #5436, #5439, #5441, #5440, #5448, #5452, #5453, #5460, #5459, #5477
+- @hbanerjee74: #5252, #5297, #5361, #5366, #5367, #5371, #5412, #5424, #5483, #5418, #5473, #5502, #5268, #5276, #5283, #5285, #5299, #5309, #5357, #5370, #5364, #5372, #5373, #5377, #5376, #5395, #5396, #5406, #5407, #5410, #5415, #5426, #5447, #5465, #5472, #5493, #5496, #5237, #5238, #5250, #5260, #5274, #5269, #5286, #5290, #5289, #5292, #5293, #5294, #5306, #5316, #5320, #5321, #5327, #5326, #5350, #5346, #5355, #5358, #5362, #5375, #5378, #5384, #5385, #5389, #5392, #5398, #5401, #5400, #5402, #5404, #5405, #5399, #5408, #5409, #5416, #5419, #5411, #5425, #5423, #5433, #5435, #5442, #5449, #5461, #5463, #5455, #5462, #5471, #5481, #5484, #5495
+- @trang-acceleratedata: #5249, #5330, #5334, #5438, #5469, #5494
+- @ukakkad: #5352, #5445, #5243, #5247, #5270, #5233, #5234, #5261, #5336, #5339, #5341, #5351, #5434, #5482, #5499
+- @vibedata-gha-app[bot]: #5240, #5241, #5245, #5253, #5248, #5255, #5265, #5271, #5279, #5287, #5291, #5298, #5302, #5303, #5301, #5305, #5304, #5308, #5311, #5319, #5325, #5331, #5337, #5340, #5342, #5343, #5344, #5354, #5347, #5359, #5374, #5382, #5383, #5390, #5397, #5417, #5420, #5432, #5446, #5450, #5454, #5414, #5466, #5467, #5489, #5491, #5492, #5497, #5500
+- @vishalhirapara-acceleratedata: #5257, #5258, #5259, #5272, #5273, #5267, #5275, #5277, #5282, #5284, #5288, #5328
+- @pradipsodha-acceleratedata: #5338, #5360, #5368
 
-**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.67...v0.1.68
+**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.68...v0.1.69
