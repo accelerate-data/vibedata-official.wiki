@@ -1,52 +1,48 @@
-# Release v0.1.72
+# Release v0.1.74
 
-This documentation was published for **v0.1.72**, built from studio commit `ea63f4f646fac6714493fe4feaf59b64948a43b1`.
+This documentation was published for **v0.1.74**, built from studio commit `6c222a9e162b1d8f2afd1ee0f6df4557ebb747a4`.
 
 ## Release notes
 
-## [v0.1.72] - 2026-10-26
+## [v0.1.74] - 2026-10-27
 
-This release makes access failures explainable on every platform we support, gives administrators a real user-offboarding flow, and turns run-history retention into a proper Capacity setting. Two APIs step aside for clearer surfaces and one automation variable is retired, so skim the breaking changes before you upgrade.
+This release rebuilds how Studio talks to MCP: connectors now live on a single shared, customer-managed Obot vMCP instead of one deployment per organization, and the MCP settings page splits catalog from instances. It also makes offboarding the only way to delete a user, adds prod-manifest deferral for Snowflake, Databricks, and Redshift Intents, and fixes a set of install-time and settings paper cuts.
 
-- Offboard a departing user through a guided flow that reassigns or deletes their work and revokes every way they could still act (#5510) @vishalhirapara-acceleratedata, (#5586) @vishalhirapara-acceleratedata
-- Permission rows for Databricks, BigQuery/GCP, Snowflake and AWS Identity Center name the missing grant and its approver, and Connections → Check works on AWS (#5557) @ukakkad, (#5558) @ukakkad, (#5588) @ukakkad, (#5599) @ukakkad, (#5603) @ukakkad
-- Every run family is now reachable, and each keeps its own configurable retention (#5567) @hbanerjee74, (#5587) @hbanerjee74
+- Move MCP connectors onto one shared Obot v0.27 vMCP per installation, with catalog and instance management rebuilt around it (#5642) @hbanerjee74, (#5681) @hbanerjee74
+- Make user offboarding the only way to delete a user — `DELETE /api/v1/users/{userId}` now starts offboarding and returns `202` (#5665) @vishalhirapara-acceleratedata
+- Let Azure Marketplace customers choose the bootstrap key on the install form, so they can sign in to the install they just created (#5679) @vishalhirapara-acceleratedata
 
 ### ⚠️ Breaking Changes
 
-- Retire the unused Intent channel subsystem — binding, pairing, inbound messages, webhook delivery, the delivery-health UI and their published API contracts — with a forward migration dropping the three channel tables (#5657) @hbanerjee74
-- Read Archive data from the new `GET /api/v1/archive/{usage|credit-packs|audit}` surface; `source=storage` is retired on the usage, credit-pack and audit APIs and now answers `400` (#5627) @hbanerjee74
-- Set run-history retention per run family in Settings → Capacity; `AUTOMATION_RUN_DELETE_AFTER_SECONDS` is retired, and an unset family keeps runs for 7 days (#5567) @hbanerjee74
-- Require a Paired Lakehouse on Fabric Warehouse Domains, set once on Domains created before the field existed (#5562) @ukakkad
+- Retire the legacy per-deployment MCP server and server-instance endpoints: register connectors as components on the shared vMCP catalog instead (#5642) @hbanerjee74
+- Remove immediate user deletion — `DELETE /api/v1/users/{userId}` returns `202` with an offboarding job, or `409 offboarding_required` toward the offboarding preview; drive the offboarding flow instead, and avoid offboarding while a rolling upgrade is in flight (#5665) @vishalhirapara-acceleratedata
 
 ### ✨ New Features
 
-- Offboard a user with a four-step Impact → Decide → Confirm → Progress flow: reassign or delete each Intent, automation and membership, stop live sessions, and revoke sessions, tokens and credentials (#5510) @vishalhirapara-acceleratedata, (#5586) @vishalhirapara-acceleratedata
-- Declare per-identity-provider permission rows so Intent Open, Connections → Check and Domain Resources name the failing grant across Databricks, BigQuery/GCP, Snowflake and AWS Identity Center (#5557) @ukakkad, (#5558) @ukakkad, (#5588) @ukakkad, (#5599) @ukakkad, (#5603) @ukakkad
-- Bind a Databricks secret scope or an AWS Secrets Manager store as a Domain Secret Store, backed by the AWS service lane, Reconcile and Identity Center fixes (#5591) @pradipsodha-acceleratedata, (#5511) @ukakkad
-- Make every run family reachable — including Domain Bundle export/import and your own diagnostic runs — and show each history's retention period (#5587) @hbanerjee74
-- Read the Marketplace bootstrap key from a managed app with a new reveal-key day-2 operation, and guard the installer's Key Vault with purge protection (#5580) @arpit-acceleratedata, (#5593) @arpit-acceleratedata
+- Split capacity settings into independently saved Capacity, Retention, and Agent pool tabs, each keeping its own draft and ETag conflict protection (#5680) @hbanerjee74
+- Separate MCP catalog entries from configured instances, with partial-name search, catalog filtering, direct instance editing, OAuth setup actions, and new SQL Server, Oracle, and Power BI Authoring catalog entries (#5681) @hbanerjee74, (#5709) @hbanerjee74
+- Advertise `semantic_query` to agents and load its pinned Ossie compiler inside the frozen Agent Server (#5697) @ukakkad, (#5691) @ukakkad
+- Stage production manifests for Snowflake, Databricks, and Redshift Intents so Open defers unbuilt parents to production (#5676) @pradipsodha-acceleratedata, (#5644) @trang-acceleratedata
+- Collect a confirmed bootstrap key on the Azure Marketplace install form, warn that Azure will not show it again, and block install until the customer confirms it is saved (#5679) @vishalhirapara-acceleratedata
 
 ### 🐛 Bug Fixes
 
-- Keep the Domain selection on the landing and explain when creating an Intent is unavailable, instead of blaming an inactive Domain (#5552) @hbanerjee74
-- Let users dismiss Agent progress for a viewer and Intent, and stop Insights suggesting a skill the Intent has already used (#5619) @hbanerjee74, (#5618) @hbanerjee74
-- Ship ripgrep in the agent image so the agent's `glob` and `grep` stay bounded instead of walking `/proc` until the conversation hangs (#5539) @trang-acceleratedata
-- Create Redshift Intent databases with the driving user's own database user and then hand ownership to the service identity; publish dlt destination settings for BigQuery, stop Snowflake keeping staged files, and guard Snowflake dbt writes to the Intent database (#5516) @ukakkad, (#5639) @ukakkad, (#5640) @ukakkad
-- Harden the observability API — rate limits, bounded evidence archives, one audit permission, download re-authorization — and give each log class one delivery path: app logs on container stdout, audit records over OTLP (#5612) @hbanerjee74, (#5595) @hbanerjee74
+- Make the installer's Azure NFS storage account require HTTPS, TLS 1.2 and no public blob access so common Azure Policy assignments no longer deny Marketplace installs (#5710) @arpit-acceleratedata
+- Read Redshift view definitions in a single leader-node statement, fixing `describe_view` failures on materialized-view catalogs and the one-cursor-per-connection limit (#5666) @ukakkad, (#5673) @ukakkad
+- Stop the Secrets Active/Archived filter clipping "Archived" with design-system 2.28.2 segment sizing (#5704) @ntad68
+- Record `domain.offboarding.archived` when offboarding archives a last-owner Domain, so the archive leaves an audit trail (#5663) @vishalhirapara-acceleratedata
+- Align settings and connection surfaces with the design system: one required-field marker and in-field secret reveal, no repeated "Platform" job qualifier, the GitHub default organization as a summary row, the plugin trust warning in the header, and `StatusIndicator` on User Connections rows (#5686) @hbanerjee74, (#5690) @hbanerjee74, (#5700) @ntad68, (#5678) @hbanerjee74, (#5682) @ntad68, (#5701) @ntad68, (#5662) @ntad68
 
 ### 📚 Documentation
 
-- Document the Ossie canonical artifacts a Domain keeps — the Canonical Data Model and business ontology — and place ODCS data contracts at the published boundary (ADR-0220, ADR-0222) (#5621) @hbanerjee74, (#5622) @hbanerjee74, (#5629) @hbanerjee74, (#5635) @hbanerjee74
-- Propose a read-only Domain MCP for Domain context and a direct Studio MCP provider for external clients (#5569) @hbanerjee74, (#5614) @hbanerjee74
+- Document AWS delegated-access behaviour for Redshift Intents end to end, covering both topologies, the optional service role, and agent refusal, with settled glossary terms (#5671) @ukakkad
 
 
 ### 🔎 Small Fixes/Internal Changes
-- @ukakkad: #5605, #5571, #5579, #5582, #5578, #5590, #5606, #5610, #5624, #5625, #5634, #5637, #5638, #5650, #5651, #5565, #5568, #5623
-- @arpit-acceleratedata: #5594, #5566, #5541, #5546, #5575, #5584
-- @pradipsodha-acceleratedata: #5626
-- @hbanerjee74: #5628, #5659, #5545, #5555, #5556, #5564, #5570, #5583, #5596, #5602, #5601, #5604, #5613, #5615, #5616, #5620, #5631, #5563, #5611, #5641
-- @vibedata-gha-app[bot]: #5548, #5561, #5572, #5577, #5554, #5585, #5597, #5598, #5600, #5630, #5607, #5632, #5633, #5654, #5655, #5656, #5653
-- @ntad68: #5573, #5576, #5560, #5559, #5581, #5592, #5617
+- @ukakkad: #5668, #5677, #5696, #5694
+- @vibedata-gha-app[bot]: #5660, #5667, #5669, #5670, #5674, #5675, #5688, #5695, #5689, #5693, #5707, #5706
+- @hbanerjee74: #5684, #5708, #5692
+- @ntad68: #5699, #5661, #5672
+- @trang-acceleratedata: #5664, #5702
 
-**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.71...v0.1.72
+**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.72...v0.1.74
