@@ -1,48 +1,47 @@
-# Release v0.1.74
+# Release v0.1.75
 
-This documentation was published for **v0.1.74**, built from studio commit `6c222a9e162b1d8f2afd1ee0f6df4557ebb747a4`.
+This documentation was published for **v0.1.75**, built from studio commit `a202419d280e0094a5c9fa22f71641a3015f1cc4`.
 
 ## Release notes
 
-## [v0.1.74] - 2026-10-27
+## [v0.1.75] - 2026-10-28
 
-This release rebuilds how Studio talks to MCP: connectors now live on a single shared, customer-managed Obot vMCP instead of one deployment per organization, and the MCP settings page splits catalog from instances. It also makes offboarding the only way to delete a user, adds prod-manifest deferral for Snowflake, Databricks, and Redshift Intents, and fixes a set of install-time and settings paper cuts.
+This release unifies how you find data access across personal and ambient connections, lets the agent drive Databricks notebooks and jobs from its sandbox, and brings the canonical Ossie semantic model and data contracts into Studio. It also tightens up ambient credential errors, the Obot/`fab` sandbox integrations, and a batch of Settings polish.
 
-- Move MCP connectors onto one shared Obot v0.27 vMCP per installation, with catalog and instance management rebuilt around it (#5642) @hbanerjee74, (#5681) @hbanerjee74
-- Make user offboarding the only way to delete a user — `DELETE /api/v1/users/{userId}` now starts offboarding and returns `202` (#5665) @vishalhirapara-acceleratedata
-- Let Azure Marketplace customers choose the bootstrap key on the install form, so they can sign in to the install they just created (#5679) @vishalhirapara-acceleratedata
+- One Connections inventory for personal and ambient access, with a single Data platforms list and shareable detail URLs
+- Run Databricks notebooks and jobs from the agent sandbox
+- Canonical Ossie semantic model, ontology and data contracts are now first-class Studio surfaces
 
 ### ⚠️ Breaking Changes
 
-- Retire the legacy per-deployment MCP server and server-instance endpoints: register connectors as components on the shared vMCP catalog instead (#5642) @hbanerjee74
-- Remove immediate user deletion — `DELETE /api/v1/users/{userId}` returns `202` with an offboarding job, or `409 offboarding_required` toward the offboarding preview; drive the offboarding flow instead, and avoid offboarding while a rolling upgrade is in flight (#5665) @vishalhirapara-acceleratedata
+- Reconnect Databricks connections and register the new `dbx.jobs` and `dbx.workspace` scopes on your OAuth app; the permissions contract now requests them for sandbox runs (#5721) @pradipsodha-acceleratedata
 
 ### ✨ New Features
 
-- Split capacity settings into independently saved Capacity, Retention, and Agent pool tabs, each keeping its own draft and ETag conflict protection (#5680) @hbanerjee74
-- Separate MCP catalog entries from configured instances, with partial-name search, catalog filtering, direct instance editing, OAuth setup actions, and new SQL Server, Oracle, and Power BI Authoring catalog entries (#5681) @hbanerjee74, (#5709) @hbanerjee74
-- Advertise `semantic_query` to agents and load its pinned Ossie compiler inside the frozen Agent Server (#5697) @ukakkad, (#5691) @ukakkad
-- Stage production manifests for Snowflake, Databricks, and Redshift Intents so Open defers unbuilt parents to production (#5676) @pradipsodha-acceleratedata, (#5644) @trang-acceleratedata
-- Collect a confirmed bootstrap key on the Azure Marketplace install form, warn that Azure will not show it again, and block install until the customer confirms it is saved (#5679) @vishalhirapara-acceleratedata
+- Unify personal and ambient access into one Connections inventory, shown as a single Data platforms list with stable, reloadable detail URLs; the old Domain resources URL redirects (#5715) @hbanerjee74, (#5703) @hbanerjee74
+- Bake Databricks CLI 1.21.0 into the Agent Server image and request the jobs/workspace scopes so agents can run notebooks and jobs from the sandbox (#5721) @pradipsodha-acceleratedata
+- Surface the canonical Ossie model, ontology and data contracts with `semantic_query`, the pinned Ossie compiler and the VD-7139 CI gates (#5749) @ukakkad, (#5751) @ukakkad
+- Give Profile routed tabs and a dedicated Repository access section for the GitHub connection (#5727) @hbanerjee74
+- Render every Studio date and time through the design-system Timestamp primitive, so all viewers see one fixed format in their own time zone (#5698) @ntad68
 
 ### 🐛 Bug Fixes
 
-- Make the installer's Azure NFS storage account require HTTPS, TLS 1.2 and no public blob access so common Azure Policy assignments no longer deny Marketplace installs (#5710) @arpit-acceleratedata
-- Read Redshift view definitions in a single leader-node statement, fixing `describe_view` failures on materialized-view catalogs and the one-cursor-per-connection limit (#5666) @ukakkad, (#5673) @ukakkad
-- Stop the Secrets Active/Archived filter clipping "Archived" with design-system 2.28.2 segment sizing (#5704) @ntad68
-- Record `domain.offboarding.archived` when offboarding archives a last-owner Domain, so the archive leaves an audit trail (#5663) @vishalhirapara-acceleratedata
-- Align settings and connection surfaces with the design system: one required-field marker and in-field secret reveal, no repeated "Platform" job qualifier, the GitHub default organization as a summary row, the plugin trust warning in the header, and `StatusIndicator` on User Connections rows (#5686) @hbanerjee74, (#5690) @hbanerjee74, (#5700) @ntad68, (#5678) @hbanerjee74, (#5682) @ntad68, (#5701) @ntad68, (#5662) @ntad68
+- Report ambient host-CLI failures with stable codes and actionable host commands, invalidate caches on identity switches, and return one Credential Broker error shape with the credential's real expiry and kind (#5724) @ukakkad, (#5726) @ukakkad
+- Load the Credit packs list again on its default month view by restoring optional `from`/`to` on `GET /api/v1/licensing/packs` (#5733) @ntad68
+- Fix the agent sandbox and embedded services: `fab` commands no longer fail JWT decoding, and Obot's dynamic routes resolve under `/obot` (#5734) @trang-acceleratedata, (#5744) @hbanerjee74
+- Hold Azure Marketplace installs in Maintenance Mode until every companion is healthy instead of opening a degraded Studio, with matching installer result-screen advice (#5743) @arpit-acceleratedata, (#5750) @arpit-acceleratedata
+- Align Settings presentation: consistent Domain/Organisation tab spacing, MCP server actions behind the row overflow menu, and corrected empty-state titles, timezone help, archive empty-table placement, disabled-control cursors and Marketplace tooltips (#5728) @hbanerjee74, (#5747) @hbanerjee74, (#5712) @ntad68, (#5719) @ntad68, (#5718) @ntad68, (#5720) @ntad68, (#5714) @arpit-acceleratedata
 
 ### 📚 Documentation
 
-- Document AWS delegated-access behaviour for Redshift Intents end to end, covering both topologies, the optional service role, and agent refusal, with settled glossary terms (#5671) @ukakkad
+- Document the ambient credential lifecycle and bring ADR-0210's status table and audience rules back in line with the code (#5723) @ukakkad
 
 
 ### 🔎 Small Fixes/Internal Changes
-- @ukakkad: #5668, #5677, #5696, #5694
-- @vibedata-gha-app[bot]: #5660, #5667, #5669, #5670, #5674, #5675, #5688, #5695, #5689, #5693, #5707, #5706
-- @hbanerjee74: #5684, #5708, #5692
-- @ntad68: #5699, #5661, #5672
-- @trang-acceleratedata: #5664, #5702
+- @ukakkad: #5717, #5716, #5729
+- @vibedata-gha-app[bot]: #5711, #5705, #5730, #5736, #5742
+- @hbanerjee74: #5731, #5739, #5745
+- @arpit-acceleratedata: #5746, #5636
+- @ntad68: #5713, #5740
 
-**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.72...v0.1.74
+**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.74...v0.1.75
