@@ -1,7 +1,7 @@
-# Release v0.1.80
+# Release v0.1.81
 
-This documentation was published for **v0.1.80**, built from studio commit `6c7b8c6b103cd4f45b619b6c520285af752bf1d1`.
+This documentation was published for **v0.1.81**, built from studio commit `c748177c6e1f0eb9d2698c57ea4557e0b836ade3`.
 
 ## Release notes
 
-**Automatic release notes could not be generated for v0.1.80.**
+**Automatic release notes could not be generated for v0.1.81.**
