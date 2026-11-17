@@ -1,47 +1,54 @@
-# Release v0.1.84
+# Release v0.1.85
 
-This documentation was published for **v0.1.84**, built from studio commit `4f7f53a53a21e06944f91533cba52a7d00f814c0`.
+This documentation was published for **v0.1.85**, built from studio commit `edb6b406167c64ad3a83d5d3b413c7fbdda06fda`.
 
 ## Release notes
 
-## [v0.1.84] - 2026-11-13
+## [v0.1.85] - 2026-11-17
 
-This release brings a notification Inbox behind the `inbox` preview flag, adds Logs and Audit views to Org Settings, and replaces open dynamic client registration with Owner-created OAuth clients for MCP connectors. Snowflake orchestration, Databricks on AWS, and installing into customer-owned subnets also land, along with a boot fix for databases upgraded from v0.1.81/82.
+This release makes cloud installs safer and more predictable, gives Intents a voice in the Inbox, and closes a wide set of data-platform and agent-tooling gaps across Redshift, BigQuery, Snowflake, MotherDuck, Fabric and DuckDB.
+
+- Bring your own encryption key and preflight policy checks now run before a cloud install creates anything.
+- Intents report their own news — finished turns, failures, assignments, shares and retention — straight to the Inbox.
+- The agent can now run live data-contract checks on every supported warehouse, not just DuckDB.
 
 ### ⚠️ Breaking Changes
 
-- Replace open dynamic client registration with Owner-created OAuth clients: `/api/auth/oauth2/register` now returns 404 for every caller, so create a confidential client in **Org Settings → OAuth clients** and paste its ID and secret into your connector (Claude custom connector, `claude --client-id`); previously consented clients keep working. (#6169) @vishalhirapara-acceleratedata
+- Retire Inbox Following: follow/unfollow endpoints and the `autoEnroll` field are gone, so recipients are now named by the producer or resolved from the subject's audience action — existing `ignore` entries are converted to equivalent mutes by migration `0380` (#6188) @hbanerjee74
+- Stop publishing the eight Data Platform capability flags that no runtime or UI code read; `second_writer` and `domain_database_export` remain (#6228) @ukakkad
 
 ### ✨ New Features
 
-- Explore one Inbox for budget crossings, Domain ownership and retention, and Automation run outcomes, with retention that reclaims expired items, per-thing mutes managed in Settings, open/closed envelope states, a search field that searches, and a filled star for saved items. (#6096) @hbanerjee74, (#6101) @hbanerjee74, (#6112) @hbanerjee74, (#6114) @hbanerjee74, (#6150) @hbanerjee74, (#6160) @hbanerjee74, (#6168) @hbanerjee74, (#6170) @hbanerjee74
-- Read live logs and audit records in **Org Settings → Logs** and **Audit**, with scope, time, service and severity filters, a record drawer, and a streamed NDJSON export of the on-screen window. (#5845) @ntad68, (#6162) @ntad68
-- Extend data platform support: run Snowflake orchestration as a Task graph with Intent-role `EXECUTE TASK`, dlt through the Snowflake-native secret store, a Full load card and data-contract support, and accept Databricks on AWS alongside Azure. (#6056) @ukakkad, (#6098) @ukakkad, (#6099) @ukakkad, (#6108) @ukakkad, (#6109) @ukakkad, (#6158) @pradipsodha-acceleratedata
-- Describe materialized views on Snowflake and Databricks, and let Domain MCP read Domain repository content from the git object cache with a freshness check before answering. (#6138) @trang-acceleratedata, (#6176) @hbanerjee74
-- Install Studio into subnets you already own on Azure Marketplace and with the AWS installer, with a reachability preflight before any cluster is built. (#6172) @arpit-acceleratedata
+- Let operators encrypt Studio's storage and node disks with their own Key Vault key or KMS key on Azure and AWS, with pre-plan validation of the key, identity, network and subnets (#6211) @arpit-acceleratedata
+- Check the customer's cloud policy before the install creates anything — each resource reads Allowed, Blocked or Unverified, Blocked stops at Checks, exclusions of the install's own resource groups are honoured, and the Azure Marketplace form gains a matching Policy check step (#6285) @arpit-acceleratedata, (#6287) @arpit-acceleratedata
+- Report Intent activity to the Inbox — turns finished, awaiting confirmation, runtime failed, assigned, shared, idle, completed by pull request and approaching retention deletion — plus four housekeeping kinds for orphan runtimes, crypto-sweep lag, incomplete retention and blocked deletes (#6195) @hbanerjee74, (#6215) @hbanerjee74
+- Give a Domain's budget its own section beside Usage, and show its change history as the Organization budget already does — a human Domain Owner can now edit that limit themselves (#6238) @hbanerjee74, (#6243) @hbanerjee74, (#6188) @hbanerjee74
+- Show Passed, Failed or Not checked on each Domain Resources row from its last Check, with the refusal message kept across reloads (#6226) @ukakkad
+- Install the data-contract engine drivers in the Agent Server, including the SQL Server engine for Fabric, and install the Domain repo's root `requirements.txt` at cold spawn so sessions run the engine their CI resolves (#6261) @trang-acceleratedata, (#6263) @trang-acceleratedata, (#6231) @hbanerjee74
 
 ### 🐛 Bug Fixes
 
-- Stop a rewritten Intent Access Token from acting as another user or reaching their provider credentials, keep Domain-scoped OAuth tokens to their own Domain's automation jobs, and authorize Domain archive, unarchive and hard delete on `update Domain`. (#6128) @ntad68, (#6129) @ntad68, (#6175) @hbanerjee74
-- Boot databases that applied either text of migration 0361 instead of failing with `SchemaIntegrityError` after upgrading from v0.1.81/82, finish upgrades that stalled at "Upgrade to Vibedata", reconnect to a ready Intent when the container probe cannot answer, and report a lost runtime as retryable recovery rather than `500 server.internal`. (#6067) @arpit-acceleratedata, (#6095) @hbanerjee74, (#6117) @hbanerjee74, (#6121) @hbanerjee74, (#6153) @ntad68
-- Fix data tools: spill large DuckDB-local reads to a bounded private temp directory, name the refresh that distinguishes sync lag from a Spark view in Lakehouse errors, stop asset tools crashing on dlt sources with no pipeline script, and refuse a schema-disabled Fabric Lakehouse at binding time. (#6100) @pradipsodha-acceleratedata, (#6135) @trang-acceleratedata, (#6152) @trang-acceleratedata, (#6154) @ntad68
-- Fix orchestration and maintenance: let the Redshift orchestration session create its sandbox workflow, probe `sys.schemas` before `CREATE SCHEMA` on Fabric to stop spurious ERROR logs, re-read the budget validator so concurrent spend does not lose an operator's save, and move credential re-encryption, announcement and DuckDB upload cleanups onto scheduled platform Automations with run records and **Run now**. (#6082) @pradipsodha-acceleratedata, (#6116) @ntad68, (#6119) @hbanerjee74, (#6133) @hbanerjee74, (#6141) @hbanerjee74, (#6142) @hbanerjee74
-- Fix model-catalog and navigation clarity: keep the Intent title in Code View and move **Leave intent** past the divider, explain why the LLM Profile **Provider** field is locked, set up the Amazon Bedrock role inside the Bedrock profile section, surface Obot catalog deprecation warnings, and name the pull-request feature **Tag Vibedata**. (#6134) @ntad68, (#6155) @vishalhirapara-acceleratedata, (#6163) @hbanerjee74, (#6164) @hbanerjee74, (#6189) @ntad68
+- Describe materialized views on Redshift and BigQuery and Snowflake dynamic tables, and let the semantic query tool compile BigQuery SQL (#6173) @trang-acceleratedata, (#6252) @trang-acceleratedata, (#6229) @ukakkad
+- Return accurate data-tool results: keep MotherDuck and DuckDB schema reads inside the connected database, list Snowflake Secret Store names under ambient auth, name the types an unfiltered code-object listing could not cover, and send Redshift's CI bundle to `/install-ci` (#6235) @pradipsodha-acceleratedata, (#6257) @ukakkad
+- Scope an Inbox mute to the item its row named instead of every job or automation in the container, and label the action "Mute this" (#6239) @hbanerjee74
+- Report failures honestly: GitHub tokens without classic scopes get a 403 instead of a 500, Connect requests the Fabric Livy scopes and names a missing permission with Reconnect, and the Intent and Automation MCP tools relay Studio's refusals with their stable codes while surfacing truncation and unknown write outcomes (#6249) @ntad68, (#6253) @ukakkad, (#6258) @ukakkad
+- Tidy the interfaces: stop Insights suggesting the Recipe an Intent is already running, drop the edit-lease banner when an Intent opens read-only, and explain the Azure Marketplace virtual network field, while the install retries an `nfsd` thread-start failure instead of exiting (#6200) @vishalhirapara-acceleratedata, (#6240) @hbanerjee74, (#6273) @arpit-acceleratedata, (#6224) @ntad68
 
 ### 📚 Documentation
 
-- Document the full telemetry metrics contract, repairing the broken table and adding five emitted metric families. (#6167) @hbanerjee74
-- Publish the cross-Domain dependency proposal on dbt mesh, with public, contracted, versioned models consumed through `ref`. (#6126) @ukakkad
+- Refresh the user guide against the shipped product, add a Setup Studio section for Vibedata Owners and cloud operators, and add the Data engineering agent pages with the MCP server catalog (#6216) @admiraldata, (#6220) @admiraldata
 
 
 ### 🔎 Small Fixes/Internal Changes
-- @pradipsodha-acceleratedata: #6105, #6072, #6157, #6161
-- @ntad68: #6106, #6115, #6190, #6090, #6092, #6074, #6104, #6120, #6123
-- @hbanerjee74: #6144, #6132, #6165, #6166, #6073, #6075, #6078, #6080, #6122, #6149, #6151, #6185, #6191, #6068, #6076, #6136, #6140, #6148, #6178, #6186
-- @trang-acceleratedata: #6171
-- @vibedata-gha-app[bot]: #6065, #6064, #6071, #6069, #6077, #6079, #6081, #6087, #6088, #6089, #6094, #6093, #6097, #6103, #6111, #6113, #6118, #6124, #6127, #6125, #6143, #6145, #6146, #6147, #6159, #6177, #6179, #6187
-- @vishalhirapara-acceleratedata: #6052
-- @arpit-acceleratedata: #6137
-- @ukakkad: #6110
+- @hbanerjee74: #6214, #6246, #6289, #6290, #6213, #6245, #6194, #6193
+- @ukakkad: #6227, #6197, #6196, #6230, #6234, #6237, #6223, #6259
+- @ntad68: #6232, #6241, #6247, #6248, #6130, #6131
+- @pradipsodha-acceleratedata: #6274, #6209, #6212, #6277, #6278, #6281
+- @arpit-acceleratedata: #6286, #6291
+- @vibedata-gha-app[bot]: #6192, #6198, #6201, #6210, #6208, #6207, #6217, #6218, #6219, #6225, #6236, #6251, #6266, #6262, #6267, #6272, #6279, #6270, #6276, #6269, #6288
+- @dependabot[bot]: #6174, #6202, #6203, #6204
+- @admiraldata: #6250
+- @vishalhirapara-acceleratedata: #6199
+- @trang-acceleratedata: #6038, #6275
 
-**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.83...v0.1.84
+**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.84...v0.1.85
