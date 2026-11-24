@@ -1,47 +1,42 @@
-# Release v0.1.87
+# Release v0.1.88
 
-This documentation was published for **v0.1.87**, built from studio commit `5886a2ac29e3b520dd6b75f54ec1f1587a32504a`.
+This documentation was published for **v0.1.88**, built from studio commit `36408d638124c490c4ce8ab328a2a4566cd0f08f`.
 
 ## Release notes
 
-## [v0.1.87] - 2026-11-21
+## [v0.1.88] - 2026-11-24
 
-This release brings Google Cloud to full day-2 parity in the cloud installer, rounds out the `vibedata` CLI with post-install configuration commands, and clears a long list of Intent, usage-ledger, and UI defects. Operators also get security hardening across the Agent Server, NFS, and MotherDuck paths.
+This release makes long-running agent sessions materially better: subagents now survive for the whole session and can be replayed, resumed, or followed up directly, and operators can provision users from the terminal with the new `vibedata user add` command. It also lands a broad round of security hardening across the agent tooling and fixes several reliability issues in data loads, backups, and installations.
 
-- Google Cloud installations now support the full day-2 lifecycle in the cloud installer
-- New `vibedata` CLI commands cover setup readiness, identity, LLM, and domain configuration
-- Security floors raised across Agent Server packages, NFS images, and MotherDuck connections
+- Replay, resume, and follow up with subagents for the lifetime of their parent session (#6470) @vishalhirapara-acceleratedata
+- Add users and assign platform or Domain roles from the terminal, including the first Vibedata Owner (#6459) @hbanerjee74, (#6465) @hbanerjee74
+- Close SQL-guard bypasses and widen credential redaction before text reaches the model, Domain memory, or audit records (#6377) @ntad68, (#6378) @ntad68, (#6382) @ntad68
 
 ### ✨ New Features
 
-- Complete the Google Cloud lifecycle in the cloud installer: upgrade, backup, restore, stop/start, change domain, recover, teardown, import, state, and custom network/key/allow-list/label choices (#6361) @arpit-acceleratedata, (#6426) @arpit-acceleratedata, (#6443) @arpit-acceleratedata
-- Add `vibedata` post-install commands — `doctor setup`, `idp script`/`idp add` for Entra ID, `llm`, and `domain create --kind duckdb_local` — plus credential-file recovery in `logout` (#6386) @hbanerjee74, (#6394) @hbanerjee74, (#6401) @hbanerjee74, (#6410) @hbanerjee74, (#6417) @hbanerjee74
-- Let the agent describe Fabric semantic models by advertising `describe_semantic_model` to the backend (#6389) @trang-acceleratedata
-- Name new Intents with their own model, falling back to deterministic derivation (#6434) @hbanerjee74
-- Run ambient Snowflake SQL, dlt, and dbt with the host default-connection PAT (#6359) @pradipsodha-acceleratedata
+- Keep subagents alive for their parent session with transcript replay, coordinator resume, and direct follow-up from the drill-down (#6470) @vishalhirapara-acceleratedata
+- Add `vibedata user add` to create users and assign platform or Domain-scoped roles, with bootstrap-key login for a deployment that has no owner yet (#6459) @hbanerjee74, (#6465) @hbanerjee74
 
 ### 🐛 Bug Fixes
 
-- Fix Intent and usage-ledger reporting: derived names for attachment-only messages and formatted ticket prefixes, retained title/status for permanently removed Intents, accurate Turn counts, and clear daemon reasons on setup failure (#6446) @hbanerjee74, (#6391) @hbanerjee74, (#6398) @hbanerjee74, (#6396) @hbanerjee74
-- Fix data-platform correctness: report Fabric Warehouse pre-write failures as nothing written, preserve nested profile column types via JSON, lock DuckDB configuration on MotherDuck connections, and stop `/install-ci` failing for platforms whose CI bundles were retired (#6353) @ntad68, (#6357) @ntad68, (#6397) @ntad68, (#6363) @ukakkad
-- Fix UI rendering: load brand fonts, cache MCP catalog provider images and repair icons, render Domain Memory previews as text at word boundaries, use one ellipsis glyph, and hold layout at common window widths (#6395) @hbanerjee74, (#6440) @hbanerjee74, (#6436) @hbanerjee74, (#6435) @hbanerjee74, (#6441) @hbanerjee74
-- Give every shell and pre-sign-in route its own browser tab title, link Terms and Privacy on login, and align Org settings headings with menu labels (#6439) @hbanerjee74, (#6442) @hbanerjee74, (#6448) @hbanerjee74, (#6371) @hbanerjee74, (#6433) @hbanerjee74
-- Harden runtime and infrastructure: ship profile workers with their own pyarrow, restore the malformed-history dead end, raise Agent Server pip and Debian security floors, rebase NFS images on Alpine 3.24 (CVE-2026-107891), and let the local Docker stack recover after a Docker restart (#6415) @trang-acceleratedata, (#6418) @hbanerjee74, (#6449) @hbanerjee74, (#6380) @ntad68, (#6403) @ntad68, (#6445) @hbanerjee74
+- Harden agent tooling by lexing dollar quotes and refusing `pg_settings` in read-only SQL, redacting labelled secrets from audit payloads, and scrubbing credentials before they reach the model or Domain memory (#6377) @ntad68, (#6378) @ntad68, (#6382) @ntad68, (#6504) @ntad68
+- Fix data platform reads and loads by scoping catalog queries, classifying discovery failures, planning Fabric Lakehouse column types before writing, and resolving dlt column hints in the Assets card (#6379) @ntad68, (#6381) @ntad68, (#6518) @pradipsodha-acceleratedata
+- Fix agent execution by signing Snowflake agents in with the PAT user, sending one `function_call_output` per tool result, and using the profile's compaction threshold as the only proactive condensation trigger (#6400) @pradipsodha-acceleratedata, (#6460) @ntad68, (#6526) @hbanerjee74
+- Fix operational and integration flows so `vibedata backup compose` and `update` work on live installations, installer Repair takes over existing AKS/EKS objects, Kubernetes renders `STUDIO_INTERNAL_BASE_URL`, Intel Mac binaries build as x86_64, and MCP catalog scans return results (#6505) @arpit-acceleratedata, (#6524) @arpit-acceleratedata, (#6506) @vishalhirapara-acceleratedata, (#6528) @arpit-acceleratedata, (#6495) @ntad68
+- Keep dialogs, banners, tables, and navigation usable at 320 px and 400% zoom, and make clipped Intent names readable by keyboard (#6463) @ntad68, (#6494) @ntad68, (#6496) @ntad68, (#6497) @ntad68, (#6498) @ntad68, (#6500) @ntad68, (#6502) @ntad68, (#6508) @ntad68, (#6512) @ntad68
 
 ### 📚 Documentation
 
-- Add a dedicated `vibedata` CLI guide section with a command reference generated from the Typer app (#6406) @hbanerjee74, (#6408) @hbanerjee74, (#6431) @hbanerjee74
-- Add "Read with Claude", "Read with ChatGPT", and "Copy for agent" to the docs site for agent and crawler discoverability (#6370) @hbanerjee74
-- Let readers pick their setup option on the Setting up Vibedata pages (#6351) @bhabox
+- Correct the user guide across chat, Intents, workspace, settings, integrations, concepts, setup, CLI, and local Docker pages against current behavior (#6480) @bhabox, (#6481) @bhabox, (#6482) @bhabox, (#6483) @bhabox, (#6484) @bhabox, (#6485) @bhabox
+- Install the Cloud Installer with the curl script on Mac and Linux so `vibedata` is on `PATH` (#6488) @arpit-acceleratedata
 
 
 ### 🔎 Small Fixes/Internal Changes
-- @vishalhirapara-acceleratedata: #6362, #6450, #6375, #6438, #6222, #6364, #6392, #6419, #6432
-- @bhabox: #6354, #6344, #6385, #6388, #6383
-- @hbanerjee74: #6374, #6444, #6373, #6411, #6447, #6413, #6414
-- @ukakkad: #6390, #6402, #6420, #6422, #6424, #6407, #6404, #6405, #6421, #6437, #6343, #6345, #6358
-- @vibedata-gha-app[bot]: #6355, #6356, #6360, #6365, #6372, #6376, #6369, #6384, #6387, #6399, #6409, #6416, #6423, #6425, #6428, #6427, #6429, #6430, #6451
-- @pradipsodha-acceleratedata: #6393, #6412
-- @ntad68: #6323
+- @ukakkad: #6458, #6472, #6477, #6491, #6492, #6493, #6457, #6453, #6471, #6490
+- @bhabox: #6469
+- @ntad68: #6487, #6486, #6507
+- @vibedata-gha-app[bot]: #6452, #6467, #6473, #6478, #6489, #6501, #6511, #6513, #6519, #6479, #6521, #6522, #6523, #6527
+- @hbanerjee74: #6456, #6455, #6466, #6454, #6462, #6464, #6520
+- @arpit-acceleratedata: #6525
 
-**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.86...v0.1.87
+**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.87...v0.1.88
