@@ -1,46 +1,48 @@
-# Release v0.1.89
+# Release v0.1.90
 
-This documentation was published for **v0.1.89**, built from studio commit `33aa53dbc6adae6fac1350d33d7b4f3b4e80f4e8`.
+This documentation was published for **v0.1.90**, built from studio commit `4cdded8111dc4d397a9f1a0a44e6d7068fa954fc`.
 
 ## Release notes
 
-## [v0.1.89] - 2026-12-03
+## [v0.1.90] - 2026-12-07
 
-This release rebuilds the opened Intent around a full-width conversation and a bottom status bar, lets creators name Intents up front, and adds private cloud installation plus broader AWS sign-in. It also hardens agent permissions and clears a long list of reliability, data-platform, and accessibility defects.
+v0.1.90 brings the Inbox out of preview, turns the Domain landing page into a chat start screen, and closes the loop on Intent pull requests with live CI status and failure notifications. It also introduces a preview of Airflow orchestration and lands a broad set of data-platform, usage-attribution, and chat correctness fixes.
 
-### ⚠️ Breaking Changes
-- Require `title` and `slug` on both agent-facing `create_intent` tools; agent and MCP callers must supply them instead of relying on Studio-generated names (#6717) @hbanerjee74
+- **Inbox is generally available** (#6944) @hbanerjee74
+- **Track an Intent's pull request and CI checks, with failure notifications and a suggested fix** (#6930) @hbanerjee74, (#6924) @hbanerjee74, (#6916) @hbanerjee74
+- **Start an Intent by asking a question directly from the Domain landing page** (#6810) @vishalhirapara-acceleratedata
 
 ### ✨ New Features
-- Rebuild the Intent workspace with a bottom status bar for Goal, Subagents, Branch, Files, Sources, and MCP/skills, move the Usage meter onto the bar, and name each subagent in its panel (#6702) @vishalhirapara-acceleratedata, (#6808) @vishalhirapara-acceleratedata, (#6753) @vishalhirapara-acceleratedata
-- Name an Intent when creating it with a title, editable slug and branch, and type; use a single New intent button and a suggested slug, and have agent tools report the branch name the server actually created (#6646) @vishalhirapara-acceleratedata, (#6676) @vishalhirapara-acceleratedata, (#6694) @vishalhirapara-acceleratedata, (#6749) @vishalhirapara-acceleratedata, (#6787) @ntad68
-- Install privately on Azure from the local installer or Azure Marketplace, sign in to AWS with Identity Center, a profile, or access keys, and derive AWS base identity from the cluster on EKS, AKS, and GKE (#6681) @arpit-acceleratedata, (#6720) @arpit-acceleratedata, (#6776) @arpit-acceleratedata, (#6813) @arpit-acceleratedata, (#6674) @arpit-acceleratedata
-- Manage the Inbox in bulk: select rows or all, mark read, archive, delete, restore, mark all read, archive all, and empty Trash (#6743) @ntad68
-- Preview conversation-grounded Prompt Suggestions with next-step ghost text, and split model-profile execution settings into Context, Sampling, Reasoning, Caching, and Costs sections with API mode beside Model (#6647) @hbanerjee74, (#6677) @hbanerjee74, (#6642) @hbanerjee74
+
+- Make the Inbox generally available, removing the `inbox` preview flag so item lists, notification settings, and delivery run on every deployment (#6944) @hbanerjee74
+- Start an Intent by typing a question on the Domain landing page, which is now a chat start screen rather than a suggestion-card picker (#6810) @vishalhirapara-acceleratedata
+- Track an Intent's pull request: record PR state, notify the Intent's owner when checks fail, suggest a fix, and show live PR and CI status in Intent Details while letting the agent read checks on its own PR (#6930) @hbanerjee74, (#6924) @hbanerjee74, (#6916) @hbanerjee74
+- Preview Airflow orchestration with customer-run Airflow 3 as a Domain Orchestrator — choose, save, and edit the kind in Domain settings, connect a per-user token, and match Secret Stores to the declared cloud; the orchestrator is fixed once configured, so use a new Domain to change it (#6984) @ukakkad, (#6968) @ukakkad, (#6952) @ukakkad, (#6991) @ukakkad, (#6998) @ukakkad, (#7004) @ukakkad, (#6989) @ukakkad
+- Expand agent data-platform coverage: Redshift Serverless members run Intent queries as their own database user, Snowflake semantic views and Databricks metric views are readable, Redshift MWAA Serverless workflows appear as job code objects, and Snowflake ephemeral loads support `as_is` or `upper` name casing (#6985) @pradipsodha-acceleratedata, (#6812) @ntad68, (#6825) @ntad68, (#6798) @pradipsodha-acceleratedata
 
 ### 🐛 Bug Fixes
-- Refuse `--upload-pack` in always-allowed `git fetch`/`git pull` families, deny the build agent secret reads, environment dumps, and vendor writes, deduplicate API security headers, and clear critical/high npm advisories in `cross-spawn`, `react-router`, `ws`, and `tar` (#6583) @ntad68, (#6778) @ntad68, (#6610) @hbanerjee74, (#6695) @arpit-acceleratedata, (#6691) @arpit-acceleratedata, (#6737) @hbanerjee74
-- Bound `read_file` and tool observations so one large payload cannot OOM the API, cap chat attachments at 10 MB per file/50 MB total/10 files, keep full trace exports under a 10 MiB ZIP, give Snowflake loads the worker deadline, list BigQuery datasets past 10,000, cap each DuckDB process at 20% of its container, and let DuckDB downloads run without a Domain lock (#6607) @hbanerjee74, (#6612) @hbanerjee74, (#6616) @hbanerjee74, (#6606) @hbanerjee74, (#6621) @hbanerjee74, (#6584) @ntad68, (#6548) @pradipsodha-acceleratedata, (#6565) @ukakkad, (#6529) @hbanerjee74
-- Make `lakehouse_query` read-only on Domain targets, refuse dbt models that write outside the Intent's database on Redshift, MotherDuck, and DuckDB, run MotherDuck queries on MotherDuck's side, read BigQuery views from the caller's dataset, fix Redshift selectors and Fabric/named-selector lineage, map ephemeral schemas through the environment prefix, and accept truncated asset definitions (#6665) @ntad68, (#6741) @ntad68, (#6779) @ntad68, (#6773) @ntad68, (#6659) @ntad68, (#6768) @pradipsodha-acceleratedata, (#6780) @ntad68, (#6671) @ntad68
-- Settle finished Turns, stop false "Agent session stopped" docks and growing durations, keep a refused Mark as merged lease and make Close/Delete/Archive own the pull request, keep fork and archive copy truthful, treat automation-driven sessions as headless and dedupe Inbox items, refresh automation runs live, run budget preflight before automation Intents and name the exhausted scope, and bill cache-hit tokens at the cache rate (#6571) @hbanerjee74, (#6576) @hbanerjee74, (#6710) @hbanerjee74, (#6712) @hbanerjee74, (#6802) @hbanerjee74, (#6586) @hbanerjee74, (#6766) @hbanerjee74, (#6771) @hbanerjee74, (#6772) @hbanerjee74, (#6746) @hbanerjee74, (#6758) @hbanerjee74, (#6754) @hbanerjee74, (#6716) @hbanerjee74, (#6733) @hbanerjee74, (#6755) @hbanerjee74, (#6793) @vishalhirapara-acceleratedata
-- Make Cmd+K the single Intent search with conversation-content matches and safely gated actions, stop the Intent-open request storm, keep toasts clear of Send/Stop, show full commands and key arguments on approval cards, render reasoning-only and rejected steps correctly, add Retry and bounded reads to LLM profiles, explain empty Share/Reassign lists, load dbt docs at any `<head>` size and revalidate repeat visits, state why settings actions are disabled, and fix 320px/400% zoom and label-in-name defects (#6629) @hbanerjee74, (#6643) @hbanerjee74, (#6644) @hbanerjee74, (#6631) @hbanerjee74, (#6628) @hbanerjee74, (#6708) @vishalhirapara-acceleratedata, (#6744) @ntad68, (#6541) @hbanerjee74, (#6633) @hbanerjee74, (#6645) @hbanerjee74, (#6627) @hbanerjee74, (#6637) @hbanerjee74, (#6638) @hbanerjee74, (#6788) @ntad68, (#6762) @vishalhirapara-acceleratedata, (#6789) @vishalhirapara-acceleratedata, (#6609) @hbanerjee74, (#6618) @hbanerjee74, (#6752) @hbanerjee74, (#6536) @ntad68, (#6534) @ntad68, (#6562) @ntad68, (#6569) @ntad68, (#6573) @ntad68, (#6574) @ntad68, (#6795) @hbanerjee74
+
+- Polish chat and Intent authoring: streamed replies render once instead of once per chunk, Turns end at the idle pause, Agent-activity time disappears while work is running, question cards poll less often and say when they are still checking, the composer focuses after Start a goal, and a Fork keeps its composer text across reloads while being named by its caller (#6814) @hbanerjee74, (#6906) @hbanerjee74, (#6868) @vishalhirapara-acceleratedata, (#7007) @vishalhirapara-acceleratedata, (#7009) @hbanerjee74, (#6872) @vishalhirapara-acceleratedata, (#6880) @vishalhirapara-acceleratedata, (#6902) @hbanerjee74
+- Fix usage attribution: charge spend without a valid lease holder to the AgentSession's run-as person, drain usage folds before Sleep, and show an Intent's live title instead of its first-usage snapshot (#6816) @vishalhirapara-acceleratedata, (#6827) @vishalhirapara-acceleratedata, (#6905) @hbanerjee74
+- Improve the command palette with plain-text excerpts, named command targets, stable selection as results change, preserved code characters, and no Export entry for a paused Intent (#6862) @arpit-acceleratedata, (#6866) @arpit-acceleratedata, (#6954) @hbanerjee74, (#6959) @hbanerjee74, (#7012) @hbanerjee74, (#6857) @arpit-acceleratedata
+- Refine Inbox and navigation: show plain-language failure copy, name the actual mute target, omit Mute for jobs this deployment does not run, keep the open Intent in place when pausing another, and route cold Intent links to provision (#6918) @hbanerjee74, (#6896) @hbanerjee74, (#6923) @hbanerjee74, (#6919) @hbanerjee74, (#6890) @hbanerjee74, (#6945) @hbanerjee74, (#7002) @hbanerjee74
+- Harden data-platform behavior: guard Fabric dbt writes to the sandbox, refuse a Fabric Warehouse renamed after binding, follow Fabric's operation id for `delete_shortcuts`, end Redshift streams on an empty first page, validate the DuckDB dlt token before writing it to the environment, keep Amazon Bedrock selectable after an identity fix, and show the AKS OIDC issuer for AWS access (#6855) @ukakkad, (#6914) @ntad68, (#6994) @pradipsodha-acceleratedata, (#6875) @pradipsodha-acceleratedata, (#6849) @ntad68, (#6909) @vishalhirapara-acceleratedata, (#6832) @arpit-acceleratedata
 
 ### 📚 Documentation
-- Reorganize the user guide around product workflows, add a Quickstart section, collapse sidebar sections, and fold Start here into Use Vibedata (#6693) @hbanerjee74, (#6703) @hbanerjee74, (#6707) @hbanerjee74, (#6801) @hbanerjee74, (#6805) @hbanerjee74, (#6809) @hbanerjee74
-- Serve the docs site from `docs.getvibedata.ai` instead of the GitHub Pages project path (#6697) @admiraldata, (#6699) @hbanerjee74
-- Open this install's live Scalar API reference from the account menu (#6706) @hbanerjee74
-- Document the Landlocked Agent Server preview, its host requirements, and the private files it protects (#6668) @bhabox
+
+- Restructure the user guide around a Learn/Reference contract with self-contained pages per Data Platform, Identity Provider, and LLM provider (#6861) @hbanerjee74, (#6817) @hbanerjee74
+- Fix the Amazon Bedrock access-role walkthrough by adding `sts:TagSession` and `sts:SetSourceIdentity` to the trust policy without the External ID condition (#6934) @arpit-acceleratedata
+- Serve the interactive API reference at `/api/v1/docs` from Studio's own origin with a pinned Scalar viewer, strict CSP, and correct nginx routing (#6842) @hbanerjee74, (#7003) @hbanerjee74
 
 
 ### 🔎 Small Fixes/Internal Changes
-- @ntad68: #6539, #6588, #6799, #6582, #6537, #6696, #6546, #6547, #6555, #6554, #6559, #6556, #6579, #6589, #6599, #6662, #6661, #6709, #6719, #6745, #6790, #6794
-- @arpit-acceleratedata: #6540, #6543, #6535, #6566, #6690
-- @pradipsodha-acceleratedata: #6563, #6700, #6759, #6767, #6775, #6530, #6503, #6763, #6765, #6764, #6797, #6807, #6542, #6564, #6581, #6673
-- @hbanerjee74: #6572, #6604, #6623, #6751, #6756, #6732, #6760, #6803, #6545, #6624, #6688, #6689, #6692, #6704, #6714, #6593, #6602, #6603, #6615, #6619, #6630, #6639, #6640, #6679, #6713, #6742, #6740, #6757, #6761, #6806, #6544, #6590, #6596, #6594, #6605, #6625, #6626, #6622, #6632, #6641, #6648, #6680, #6672, #6685, #6686, #6711
-- @ukakkad: #6552, #6577, #6461, #6670, #6750, #6657, #6578, #6585, #6608, #6611, #6669
-- @bhabox: #6663, #6664, #6468
-- @jasonkhaihoang: #6326
-- @vibedata-gha-app[bot]: #6531, #6532, #6538, #6550, #6551, #6558, #6560, #6561, #6568, #6570, #6580, #6595, #6598, #6600, #6601, #6614, #6620, #6635, #6636, #6634, #6654, #6658, #6656, #6655, #6666, #6678, #6683, #6684, #6705, #6701, #6718, #6734, #6738, #6748, #6747, #6770, #6785, #6783, #6784, #6792, #6796
-- @vishalhirapara-acceleratedata: #6698
+- @admiraldata: #6876
+- @hbanerjee74: #6822, #6839, #6841, #6853, #6955, #6974, #6830, #6860, #6900, #6922, #6943, #6942, #6953, #7011, #6804, #6844, #6848, #6889, #6888, #6894, #6892, #6895, #6901, #6903, #6907, #6899, #6920, #6921, #6926, #6927, #6929, #6928, #6931, #6947, #6950, #6949, #6975, #6976
+- @ntad68: #6821, #6964, #6811, #6851, #6933, #6948, #6823, #6834, #6874, #6891, #6897, #6898, #6913, #6915, #6917, #6932, #6935, #6961, #6960, #6962, #7000
+- @ukakkad: #6911, #6972, #6986, #6828, #6863, #6925, #6938, #6815, #6826, #6843, #6856, #6904, #6777, #6831, #6820, #6833, #6893, #6912, #6882, #6936, #6939, #6941, #6957, #6951, #6963, #6965, #6966, #6967, #6979, #6978, #6980, #6981, #6982, #6983, #6987, #6988, #7005, #7006, #7010
+- @arpit-acceleratedata: #6995, #6908
+- @vibedata-gha-app[bot]: #6819, #6818, #6829, #6837, #6840, #6838, #6859, #6869, #6867, #6870, #6865, #6877, #6878, #6884, #6883, #6887, #6910, #6937, #6940, #6946, #6956, #6958, #6970, #6971, #6990, #6992
+- @vishalhirapara-acceleratedata: #6871, #6881
+- @pradipsodha-acceleratedata: #6873
 
-**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.88...v0.1.89
+**Full Changelog**: https://github.com/accelerate-data/studio/compare/v0.1.89...v0.1.90
